@@ -92,7 +92,7 @@ jobs:
           if src.count("mavenCentral()") != 1:
               raise SystemExit("Review plugin repositories in engine/settings.gradle")
           mirror = "maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }"
-          p.write_text(src.replace("mavenCentral()", mirror + "\\n        mavenCentral()"))
+          p.write_text(src.replace("mavenCentral()", mirror + "\n        mavenCentral()"))
           PY
           probe=$(mktemp -d)
           cp engine/{settings.gradle,gradle.properties} "$probe/"
