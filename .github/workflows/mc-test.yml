@@ -54,6 +54,21 @@ jobs:
           PY
           if test -f project/script.txt; then python3 scripts/check_script.py project/script.txt; fi
           if [[ "$MODE" != validate && "$OWNS" != true ]]; then echo 'Game tests require Java Edition ownership'; exit 1; fi
+      - name: Verify software graphics on a virtual display
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 vulkan-tools
+          driver=$(find /usr/share/vulkan/icd.d -name 'lvp*.json' -print -quit)
+          test -n "$driver"
+          export VK_ICD_FILENAMES="$driver"
+          echo "VK_ICD_FILENAMES=$driver" >> "$GITHUB_ENV"
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' bash -eu -c '
+            glxinfo -B
+            vulkaninfo --summary
+            timeout 30s vkcube --c 3
+          '
       - uses: actions/setup-java@v4
         if: github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
         with:
@@ -64,8 +79,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth mesa-utils libgl1-mesa-dri ffmpeg python3-venv libopenal1
+          sudo apt-get install -y ffmpeg python3-venv libopenal1
           chmod +x engine/gradlew
           python3 engine/tools/scene.py setup
           python3 engine/tools/scene.py doctor
@@ -73,8 +87,7 @@ jobs:
           if test -d project/plans; then plans=(project/plans/*.json); fi
           flags=()
           if [[ "$MODE" == preview ]]; then flags+=(--preview); fi
-          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' glxinfo -B
-          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' python3 engine/tools/scene.py run "${plans[@]}" "${flags[@]}" --retakes 1
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run "${plans[@]}" "${flags[@]}" --retakes 1
           python3 - <<'PY'
           import pathlib, json, os, subprocess
           root=pathlib.Path('project/plans')
