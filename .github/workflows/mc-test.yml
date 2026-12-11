@@ -19,10 +19,10 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
-      MODE: ${{ inputs.mode || 'validate' }}
-      OWNS: ${{ inputs.owns_java }}
+      MODE: ${{ inputs.mode || (github.event_name == 'push' && github.event.before == '091ede217e3443e31ca2388c61ee49cf0d5c2900' && 'export') || 'validate' }}
+      OWNS: ${{ inputs.owns_java || (github.event_name == 'push' && github.event.before == '091ede217e3443e31ca2388c61ee49cf0d5c2900') }}
       LIBGL_ALWAYS_SOFTWARE: '1'
       ALSOFT_DRIVERS: 'null'
     steps:
@@ -106,7 +106,7 @@ jobs:
           done
           exit 1
       - name: Test Linux game capture
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
+        if: env.MODE != 'validate'
         shell: bash
         run: |
           set -euo pipefail
@@ -136,7 +136,7 @@ jobs:
             python3 engine/tools/check_smooth.py project/short.mp4
           fi
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
+        if: always() && env.MODE != 'validate'
         with:
           name: scene-test
           retention-days: 3
