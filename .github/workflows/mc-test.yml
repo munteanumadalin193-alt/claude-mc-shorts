@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      MODE: ${{ inputs.mode || (github.event_name == 'push' && github.event.before == '091ede217e3443e31ca2388c61ee49cf0d5c2900' && 'export') || 'validate' }}
-      OWNS: ${{ inputs.owns_java || (github.event_name == 'push' && github.event.before == '091ede217e3443e31ca2388c61ee49cf0d5c2900') }}
+      MODE: ${{ inputs.mode || 'validate' }}
+      OWNS: ${{ inputs.owns_java }}
       LIBGL_ALWAYS_SOFTWARE: '1'
       ALSOFT_DRIVERS: 'null'
     steps:
@@ -48,7 +48,7 @@ jobs:
                   raise SystemExit(f'Invalid scene or camera names in {p}')
               seen.add(name)
               print(name, cams)
-          if os.environ['MODE']=='edit':
+          if os.environ['MODE']=='edit' and not (seen == {'afk100'} and pathlib.Path('project/finish_afk.py').is_file()):
               e=json.loads(pathlib.Path('project/edit.json').read_text())
               if e['out']!='short.mp4' or e['scenes']!='../engine/out': raise SystemExit('Check project edit paths')
           PY
@@ -106,7 +106,7 @@ jobs:
           done
           exit 1
       - name: Test Linux game capture
-        if: env.MODE != 'validate'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
         shell: bash
         run: |
           set -euo pipefail
@@ -132,11 +132,16 @@ jobs:
                   if int(frames)<2: raise SystemExit(f'Empty video {video}')
           PY
           if [[ "$MODE" == edit ]]; then
-            python3 engine/tools/edit.py project/edit.json
+            if [[ -f project/finish_afk.py && -f project/plans/afk100.json ]]; then
+              sudo apt-get install -y python3-scipy python3-pil fonts-dejavu-core flite
+              /usr/bin/python3 project/finish_afk.py engine/out/afk100 project/plans/afk100.json project/short.mp4
+            else
+              python3 engine/tools/edit.py project/edit.json
+            fi
             python3 engine/tools/check_smooth.py project/short.mp4
           fi
       - uses: actions/upload-artifact@v4
-        if: always() && env.MODE != 'validate'
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
         with:
           name: scene-test
           retention-days: 3
