@@ -1,0 +1,104 @@
+name: Scene Engine compatibility test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mc-test.yml', 'project/plans/**', 'project/script.txt']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Choose a test
+        options: [validate, preview, export, edit]
+        default: validate
+      owns_java:
+        description: I own Minecraft Java Edition
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MODE: ${{ inputs.mode || 'validate' }}
+      OWNS: ${{ inputs.owns_java }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate engine and plans
+        shell: bash
+        run: |
+          set -eu
+          python3 -m compileall -q scripts engine/tools
+          python3 - <<'PY'
+          import json, pathlib, re, os
+          root = pathlib.Path('project/plans')
+          plans = sorted(root.glob('*.json')) if root.exists() else [pathlib.Path('engine/plans/clip02.json')]
+          if not plans: raise SystemExit('No plans')
+          seen = set()
+          for p in plans:
+              d = json.loads(p.read_text())
+              name = d.get('name') or p.stem
+              cams = [c['name'] for c in d.get('cameras', [])]
+              if name in seen or not cams or len(set(cams)) != len(cams) or not all(re.fullmatch('[A-Za-z0-9_-]+',x) for x in [name,*cams]):
+                  raise SystemExit(f'Invalid scene or camera names in {p}')
+              seen.add(name)
+              print(name, cams)
+          if os.environ['MODE']=='edit':
+              e=json.loads(pathlib.Path('project/edit.json').read_text())
+              if e['out']!='short.mp4' or e['scenes']!='../engine/out': raise SystemExit('Check project edit paths')
+          PY
+          if test -f project/script.txt; then python3 scripts/check_script.py project/script.txt; fi
+          if [[ "$MODE" != validate && "$OWNS" != true ]]; then echo 'Game tests require Java Edition ownership'; exit 1; fi
+      - uses: actions/setup-java@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Test Linux game capture
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth mesa-utils libgl1-mesa-dri ffmpeg python3-venv libopenal1
+          chmod +x engine/gradlew
+          python3 engine/tools/scene.py setup
+          python3 engine/tools/scene.py doctor
+          plans=(engine/plans/clip02.json)
+          if test -d project/plans; then plans=(project/plans/*.json); fi
+          flags=()
+          if [[ "$MODE" == preview ]]; then flags+=(--preview); fi
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' glxinfo -B
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' python3 engine/tools/scene.py run "${plans[@]}" "${flags[@]}" --retakes 1
+          python3 - <<'PY'
+          import pathlib, json, os, subprocess
+          root=pathlib.Path('project/plans')
+          for p in (root.glob('*.json') if root.exists() else [pathlib.Path('engine/plans/clip02.json')]):
+              d=json.loads(p.read_text())
+              folder=pathlib.Path('engine/out')/(d.get('name') or p.stem)
+              if os.environ['MODE']=='preview': folder=folder/'preview'
+              for c in d['cameras']:
+                  video=folder/(c['name']+'.mp4')
+                  frames=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-count_frames','-show_entries','stream=nb_read_frames','-of','csv=p=0',str(video)])
+                  if int(frames)<2: raise SystemExit(f'Empty video {video}')
+          PY
+          if [[ "$MODE" == edit ]]; then
+            python3 engine/tools/edit.py project/edit.json
+            python3 engine/tools/check_smooth.py project/short.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
+        with:
+          name: scene-test
+          retention-days: 3
+          path: |
+            engine/out/**/*.mp4
+            engine/out/**/*_sheet.jpg
+            engine/run/scene-engine/game.log
+            project/short.mp4
+            project/short_cuts.png
