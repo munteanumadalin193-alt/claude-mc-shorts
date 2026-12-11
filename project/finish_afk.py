@@ -102,7 +102,7 @@ for i,(s,_,cap) in enumerate(parts[:-1]):
  end=min(parts[i+1][0],37.77)
  lines=cap.split('|')
  for j,txt in enumerate(lines):
-  y=1395 if i not in (13,14,16,17) else 350
+  y=1395 if i not in (5,13,14,16,17) else 350
   line(s,end,txt,y+int(92*(j-(len(lines)-1)/2)),94,yellow if any(k.isupper() and len(k)>1 for k in txt.split()) else 'FFFFFF')
 box(.05,2.9,521,340,270,105)
 line(.05,2.9,'• AFK',338,73,yellow,1,521)
