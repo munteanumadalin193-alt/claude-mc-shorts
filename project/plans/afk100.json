@@ -1,0 +1,745 @@
+{
+  "name": "afk100",
+  "length": 885,
+  "player": {
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "face": [
+      0,
+      1,
+      10
+    ]
+  },
+  "setup": [
+    "time set noon",
+    "weather clear",
+    "fill ~-30 ~-1 ~-20 ~30 ~-1 ~28 grass_block",
+    "fill ~-2 ~-1 ~-10 ~2 ~-1 ~21 dirt_path",
+    "fill ~-3 ~0 ~-9 ~3 ~4 ~-5 birch_planks hollow",
+    "fill ~-3 ~0 ~-5 ~-3 ~4 ~-5 spruce_log",
+    "fill ~3 ~0 ~-5 ~3 ~4 ~-5 spruce_log",
+    "fill ~-2 ~1 ~-5 ~-2 ~2 ~-5 orange_stained_glass",
+    "fill ~2 ~1 ~-5 ~2 ~2 ~-5 orange_stained_glass",
+    "fill ~0 ~0 ~-5 ~0 ~2 ~-5 air",
+    "fill ~-4 ~5 ~-10 ~4 ~5 ~-4 red_terracotta",
+    "fill ~-3 ~6 ~-10 ~3 ~6 ~-4 red_terracotta",
+    "fill ~-2 ~7 ~-10 ~2 ~7 ~-4 red_terracotta",
+    "fill ~-1 ~8 ~-10 ~1 ~8 ~-4 red_terracotta",
+    "fill ~7 ~0 ~-7 ~13 ~4 ~-3 birch_planks hollow",
+    "fill ~7 ~0 ~-3 ~7 ~4 ~-3 spruce_log",
+    "fill ~13 ~0 ~-3 ~13 ~4 ~-3 spruce_log",
+    "fill ~8 ~1 ~-3 ~8 ~2 ~-3 orange_stained_glass",
+    "fill ~12 ~1 ~-3 ~12 ~2 ~-3 orange_stained_glass",
+    "fill ~10 ~0 ~-3 ~10 ~2 ~-3 air",
+    "fill ~6 ~5 ~-8 ~14 ~5 ~-2 red_terracotta",
+    "fill ~7 ~6 ~-8 ~13 ~6 ~-2 red_terracotta",
+    "fill ~8 ~7 ~-8 ~12 ~7 ~-2 red_terracotta",
+    "fill ~9 ~8 ~-8 ~11 ~8 ~-2 red_terracotta",
+    "fill ~-13 ~0 ~-8 ~-7 ~4 ~-4 birch_planks hollow",
+    "fill ~-13 ~0 ~-4 ~-13 ~4 ~-4 spruce_log",
+    "fill ~-7 ~0 ~-4 ~-7 ~4 ~-4 spruce_log",
+    "fill ~-12 ~1 ~-4 ~-12 ~2 ~-4 orange_stained_glass",
+    "fill ~-8 ~1 ~-4 ~-8 ~2 ~-4 orange_stained_glass",
+    "fill ~-10 ~0 ~-4 ~-10 ~2 ~-4 air",
+    "fill ~-14 ~5 ~-9 ~-6 ~5 ~-3 red_terracotta",
+    "fill ~-13 ~6 ~-9 ~-7 ~6 ~-3 red_terracotta",
+    "fill ~-12 ~7 ~-9 ~-8 ~7 ~-3 red_terracotta",
+    "fill ~-11 ~8 ~-9 ~-9 ~8 ~-3 red_terracotta",
+    "fill ~8 ~0 ~9 ~14 ~4 ~13 birch_planks hollow",
+    "fill ~8 ~0 ~13 ~8 ~4 ~13 spruce_log",
+    "fill ~14 ~0 ~13 ~14 ~4 ~13 spruce_log",
+    "fill ~9 ~1 ~13 ~9 ~2 ~13 orange_stained_glass",
+    "fill ~13 ~1 ~13 ~13 ~2 ~13 orange_stained_glass",
+    "fill ~11 ~0 ~13 ~11 ~2 ~13 air",
+    "fill ~7 ~5 ~8 ~15 ~5 ~14 red_terracotta",
+    "fill ~8 ~6 ~8 ~14 ~6 ~14 red_terracotta",
+    "fill ~9 ~7 ~8 ~13 ~7 ~14 red_terracotta",
+    "fill ~10 ~8 ~8 ~12 ~8 ~14 red_terracotta",
+    "fill ~-14 ~0 ~10 ~-8 ~4 ~14 birch_planks hollow",
+    "fill ~-14 ~0 ~14 ~-14 ~4 ~14 spruce_log",
+    "fill ~-8 ~0 ~14 ~-8 ~4 ~14 spruce_log",
+    "fill ~-13 ~1 ~14 ~-13 ~2 ~14 orange_stained_glass",
+    "fill ~-9 ~1 ~14 ~-9 ~2 ~14 orange_stained_glass",
+    "fill ~-11 ~0 ~14 ~-11 ~2 ~14 air",
+    "fill ~-15 ~5 ~9 ~-7 ~5 ~15 red_terracotta",
+    "fill ~-14 ~6 ~9 ~-8 ~6 ~15 red_terracotta",
+    "fill ~-13 ~7 ~9 ~-9 ~7 ~15 red_terracotta",
+    "fill ~-12 ~8 ~9 ~-10 ~8 ~15 red_terracotta",
+    "fill ~-10 ~-1 ~-1 ~-4 ~-1 ~5 farmland[moisture=7]",
+    "fill ~-10 ~0 ~-1 ~-4 ~0 ~5 wheat[age=7]",
+    "fill ~17 ~0 ~-8 ~29 ~8 ~4 deepslate_tiles hollow",
+    "fill ~22 ~1 ~-4 ~24 ~1 ~-2 quartz_block",
+    "fill ~22 ~2 ~-4 ~24 ~2 ~-2 red_carpet",
+    "fill ~20 ~1 ~-5 ~20 ~6 ~-5 ochre_froglight",
+    "fill ~26 ~1 ~-5 ~26 ~6 ~-5 ochre_froglight",
+    "fill ~23 ~1 ~1 ~23 ~1 ~1 chest[facing=south]"
+  ],
+  "events": [
+    {
+      "t": 144,
+      "cmd": "fill ~0 ~5 ~-10 ~4 ~5 ~-4 air"
+    },
+    {
+      "t": 147,
+      "cmd": "fill ~0 ~6 ~-10 ~3 ~6 ~-4 air"
+    },
+    {
+      "t": 148,
+      "cmd": "fill ~10 ~5 ~-8 ~14 ~5 ~-2 air"
+    },
+    {
+      "t": 150,
+      "cmd": "fill ~0 ~7 ~-10 ~2 ~7 ~-4 air"
+    },
+    {
+      "t": 151,
+      "cmd": "fill ~10 ~6 ~-8 ~13 ~6 ~-2 air"
+    },
+    {
+      "t": 152,
+      "cmd": "fill ~-10 ~5 ~-9 ~-6 ~5 ~-3 air"
+    },
+    {
+      "t": 153,
+      "cmd": "fill ~0 ~8 ~-10 ~1 ~8 ~-4 air"
+    },
+    {
+      "t": 154,
+      "cmd": "fill ~10 ~7 ~-8 ~12 ~7 ~-2 air"
+    },
+    {
+      "t": 155,
+      "cmd": "fill ~-10 ~6 ~-9 ~-7 ~6 ~-3 air"
+    },
+    {
+      "t": 156,
+      "cmd": "fill ~11 ~5 ~8 ~15 ~5 ~14 air"
+    },
+    {
+      "t": 157,
+      "cmd": "fill ~10 ~8 ~-8 ~11 ~8 ~-2 air"
+    },
+    {
+      "t": 158,
+      "cmd": "fill ~-10 ~7 ~-9 ~-8 ~7 ~-3 air"
+    },
+    {
+      "t": 159,
+      "cmd": "fill ~11 ~6 ~8 ~14 ~6 ~14 air"
+    },
+    {
+      "t": 160,
+      "cmd": "fill ~-11 ~5 ~9 ~-7 ~5 ~15 air"
+    },
+    {
+      "t": 161,
+      "cmd": "fill ~-10 ~8 ~-9 ~-9 ~8 ~-3 air"
+    },
+    {
+      "t": 162,
+      "cmd": "fill ~11 ~7 ~8 ~13 ~7 ~14 air"
+    },
+    {
+      "t": 163,
+      "cmd": "fill ~-11 ~6 ~9 ~-8 ~6 ~15 air"
+    },
+    {
+      "t": 165,
+      "cmd": "fill ~11 ~8 ~8 ~12 ~8 ~14 air"
+    },
+    {
+      "t": 166,
+      "cmd": "fill ~-11 ~7 ~9 ~-9 ~7 ~15 air"
+    },
+    {
+      "t": 169,
+      "cmd": "fill ~-11 ~8 ~9 ~-10 ~8 ~15 air"
+    },
+    {
+      "t": 180,
+      "cmd": "fill ~-3 ~2 ~-4 ~-3 ~4 ~-4 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 181,
+      "cmd": "fill ~7 ~2 ~-2 ~7 ~4 ~-2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 182,
+      "cmd": "fill ~-2 ~1 ~-4 ~-2 ~4 ~-4 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 182,
+      "cmd": "fill ~-13 ~2 ~-3 ~-13 ~4 ~-3 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 183,
+      "cmd": "fill ~8 ~1 ~-2 ~8 ~4 ~-2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 183,
+      "cmd": "fill ~8 ~2 ~14 ~8 ~4 ~14 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 184,
+      "cmd": "fill ~-1 ~2 ~-4 ~-1 ~4 ~-4 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 184,
+      "cmd": "fill ~-12 ~1 ~-3 ~-12 ~4 ~-3 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 184,
+      "cmd": "fill ~-14 ~2 ~15 ~-14 ~4 ~15 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 185,
+      "cmd": "fill ~9 ~2 ~-2 ~9 ~4 ~-2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 185,
+      "cmd": "fill ~9 ~1 ~14 ~9 ~4 ~14 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 186,
+      "cmd": "fill ~0 ~1 ~-4 ~0 ~4 ~-4 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 186,
+      "cmd": "fill ~-11 ~2 ~-3 ~-11 ~4 ~-3 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 186,
+      "cmd": "fill ~-13 ~1 ~15 ~-13 ~4 ~15 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 187,
+      "cmd": "fill ~10 ~1 ~-2 ~10 ~4 ~-2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 187,
+      "cmd": "fill ~10 ~2 ~14 ~10 ~4 ~14 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 188,
+      "cmd": "fill ~1 ~2 ~-4 ~1 ~4 ~-4 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 188,
+      "cmd": "fill ~-10 ~1 ~-3 ~-10 ~4 ~-3 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 188,
+      "cmd": "fill ~-12 ~2 ~15 ~-12 ~4 ~15 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 189,
+      "cmd": "fill ~11 ~2 ~-2 ~11 ~4 ~-2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 189,
+      "cmd": "fill ~11 ~1 ~14 ~11 ~4 ~14 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 190,
+      "cmd": "fill ~2 ~1 ~-4 ~2 ~4 ~-4 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 190,
+      "cmd": "fill ~-9 ~2 ~-3 ~-9 ~4 ~-3 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 190,
+      "cmd": "fill ~-11 ~1 ~15 ~-11 ~4 ~15 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 191,
+      "cmd": "fill ~12 ~1 ~-2 ~12 ~4 ~-2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 191,
+      "cmd": "fill ~12 ~2 ~14 ~12 ~4 ~14 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 192,
+      "cmd": "fill ~3 ~2 ~-4 ~3 ~4 ~-4 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 192,
+      "cmd": "fill ~-8 ~1 ~-3 ~-8 ~4 ~-3 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 192,
+      "cmd": "fill ~-10 ~2 ~15 ~-10 ~4 ~15 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 193,
+      "cmd": "fill ~13 ~2 ~-2 ~13 ~4 ~-2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 193,
+      "cmd": "fill ~13 ~1 ~14 ~13 ~4 ~14 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 194,
+      "cmd": "fill ~-7 ~2 ~-3 ~-7 ~4 ~-3 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 194,
+      "cmd": "fill ~-9 ~1 ~15 ~-9 ~4 ~15 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 195,
+      "cmd": "fill ~14 ~2 ~14 ~14 ~4 ~14 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 196,
+      "cmd": "fill ~-8 ~2 ~15 ~-8 ~4 ~15 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 244,
+      "cmd": "fill ~-10 ~0 ~0 ~-10 ~4 ~0 oak_log"
+    },
+    {
+      "t": 245,
+      "cmd": "fill ~-12 ~4 ~-2 ~-8 ~5 ~2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 246,
+      "cmd": "fill ~-11 ~6 ~-1 ~-9 ~6 ~1 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 249,
+      "cmd": "fill ~-7 ~0 ~0 ~-7 ~4 ~0 oak_log"
+    },
+    {
+      "t": 250,
+      "cmd": "fill ~-9 ~4 ~-2 ~-5 ~5 ~2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 251,
+      "cmd": "fill ~-8 ~6 ~-1 ~-6 ~6 ~1 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 254,
+      "cmd": "fill ~-4 ~0 ~0 ~-4 ~4 ~0 oak_log"
+    },
+    {
+      "t": 255,
+      "cmd": "fill ~-6 ~4 ~-2 ~-2 ~5 ~2 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 256,
+      "cmd": "fill ~-5 ~6 ~-1 ~-3 ~6 ~1 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 259,
+      "cmd": "fill ~-10 ~0 ~4 ~-10 ~4 ~4 oak_log"
+    },
+    {
+      "t": 260,
+      "cmd": "fill ~-12 ~4 ~2 ~-8 ~5 ~6 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 261,
+      "cmd": "fill ~-11 ~6 ~3 ~-9 ~6 ~5 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 264,
+      "cmd": "fill ~-7 ~0 ~4 ~-7 ~4 ~4 oak_log"
+    },
+    {
+      "t": 265,
+      "cmd": "fill ~-9 ~4 ~2 ~-5 ~5 ~6 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 266,
+      "cmd": "fill ~-8 ~6 ~3 ~-6 ~6 ~5 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 269,
+      "cmd": "fill ~-4 ~0 ~4 ~-4 ~4 ~4 oak_log"
+    },
+    {
+      "t": 270,
+      "cmd": "fill ~-6 ~4 ~2 ~-2 ~5 ~6 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 271,
+      "cmd": "fill ~-5 ~6 ~3 ~-3 ~6 ~5 oak_leaves[persistent=true]"
+    },
+    {
+      "t": 288,
+      "cmd": "fill ~-3 ~0 ~9 ~3 ~0 ~13 stone_bricks"
+    },
+    {
+      "t": 291,
+      "cmd": "fill ~-2 ~1 ~10 ~2 ~2 ~12 polished_andesite"
+    },
+    {
+      "t": 294,
+      "cmd": "fill ~-3 ~3 ~9 ~3 ~3 ~13 stone_bricks"
+    },
+    {
+      "t": 297,
+      "cmd": "fill ~-1 ~4 ~11 ~1 ~8 ~11 stone"
+    },
+    {
+      "t": 300,
+      "cmd": "fill ~-2 ~6 ~11 ~2 ~8 ~11 andesite"
+    },
+    {
+      "t": 303,
+      "cmd": "fill ~-1 ~9 ~10 ~1 ~11 ~12 smooth_stone"
+    },
+    {
+      "t": 306,
+      "cmd": "fill ~-1 ~10 ~10 ~1 ~10 ~10 blackstone"
+    }
+  ],
+  "actions": [
+    {
+      "t": 527,
+      "do": "walk",
+      "to": [
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "t": 575,
+      "do": "look",
+      "at": [
+        0,
+        10,
+        11
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "afk",
+      "at": [
+        0,
+        2.1,
+        0
+      ],
+      "text": "AFK",
+      "color": "yellow",
+      "size": 1.4,
+      "out": {
+        "t": 68,
+        "anim": "pop"
+      },
+      "in": {
+        "t": 2,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "founder",
+      "at": [
+        0,
+        1.8,
+        9.3
+      ],
+      "text": "OUR FOUNDER",
+      "size": 1.45,
+      "color": "gold",
+      "in": {
+        "t": 333,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "year",
+      "at": [
+        0,
+        1.25,
+        9.3
+      ],
+      "text": "Last seen in 2026",
+      "size": 1.1,
+      "color": "white",
+      "in": {
+        "t": 363,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "relic",
+      "at": [
+        23,
+        2.4,
+        -3
+      ],
+      "item": "wooden_pickaxe",
+      "size": 2.1,
+      "idle": "bob spin",
+      "bright": true,
+      "in": {
+        "t": 408,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "date",
+      "at": [
+        0,
+        2.35,
+        4
+      ],
+      "text": "11 DEC 2126",
+      "color": "yellow",
+      "size": 1.2,
+      "in": {
+        "t": 597,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "book",
+      "at": [
+        23,
+        2,
+        1
+      ],
+      "item": "book",
+      "idle": "bob",
+      "glint": true,
+      "size": 1.2,
+      "bright": true,
+      "in": {
+        "t": 674,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "message",
+      "at": [
+        23,
+        2.5,
+        2
+      ],
+      "text": "You're not the first",
+      "size": 0.41,
+      "color": "white",
+      "in": {
+        "t": 770,
+        "anim": "pop"
+      }
+    },
+    {
+      "id": "ending",
+      "at": [
+        23,
+        2.2,
+        2
+      ],
+      "text": "to wake up.",
+      "size": 0.55,
+      "color": "red",
+      "in": {
+        "t": 811,
+        "anim": "pop"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "name": "a_afk",
+      "pos": [
+        1,
+        1.7,
+        4
+      ],
+      "look": [
+        0,
+        1.3,
+        0
+      ],
+      "from": 5,
+      "to": 65,
+      "fov": 62
+    },
+    {
+      "name": "b_village",
+      "pos": [
+        5,
+        10,
+        14
+      ],
+      "look": [
+        4,
+        4,
+        -5
+      ],
+      "from": 65,
+      "to": 175,
+      "fov": 62
+    },
+    {
+      "name": "c_vines",
+      "pos": [
+        0,
+        3,
+        6
+      ],
+      "look": [
+        0,
+        3,
+        -5
+      ],
+      "from": 175,
+      "to": 217,
+      "fov": 62
+    },
+    {
+      "name": "d_farm",
+      "pos": [
+        -7,
+        8,
+        13
+      ],
+      "look": [
+        -7,
+        2,
+        1
+      ],
+      "from": 217,
+      "to": 285,
+      "fov": 62
+    },
+    {
+      "name": "e_statue",
+      "pos": [
+        3,
+        4,
+        -3
+      ],
+      "look": [
+        0,
+        6,
+        11
+      ],
+      "from": 285,
+      "to": 333,
+      "fov": 62
+    },
+    {
+      "name": "f_founder",
+      "pos": [
+        0,
+        2,
+        2
+      ],
+      "look": [
+        0,
+        1.8,
+        10
+      ],
+      "from": 333,
+      "to": 413,
+      "fov": 62
+    },
+    {
+      "name": "g_museum",
+      "pos": [
+        21.9,
+        3.5,
+        0.7
+      ],
+      "look": [
+        23,
+        3,
+        -3
+      ],
+      "from": 413,
+      "to": 497,
+      "fov": 62
+    },
+    {
+      "name": "h_return",
+      "pos": [
+        1,
+        1.7,
+        7
+      ],
+      "look": [
+        0,
+        1.3,
+        2
+      ],
+      "from": 497,
+      "to": 556,
+      "fov": 62
+    },
+    {
+      "name": "i_reaction",
+      "pos": [
+        2,
+        2,
+        0
+      ],
+      "look": [
+        0,
+        5,
+        11
+      ],
+      "from": 556,
+      "to": 592,
+      "fov": 62
+    },
+    {
+      "name": "j_date",
+      "pos": [
+        0,
+        2,
+        8
+      ],
+      "look": [
+        0,
+        1.55,
+        4
+      ],
+      "from": 592,
+      "to": 637,
+      "fov": 62
+    },
+    {
+      "name": "k_chest",
+      "pos": [
+        23,
+        3.2,
+        3.4
+      ],
+      "look": [
+        23,
+        2,
+        1
+      ],
+      "from": 637,
+      "to": 765,
+      "fov": 62
+    },
+    {
+      "name": "l_message",
+      "pos": [
+        23,
+        2.65,
+        3.99
+      ],
+      "look": [
+        23,
+        2.4,
+        2
+      ],
+      "from": 765,
+      "to": 865,
+      "fov": 62
+    }
+  ]
+}
