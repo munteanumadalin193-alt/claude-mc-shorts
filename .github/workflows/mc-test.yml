@@ -105,6 +105,10 @@ jobs:
             grep -Eq '429|Too Many Requests|timed out|status code 50[0234]' "$probe/build.log" || exit 1
           done
           exit 1
+      - uses: actions/setup-python@v5
+        if: inputs.mode == 'edit'
+        with:
+          python-version: '3.11'
       - name: Test Linux game capture
         if: github.event_name == 'workflow_dispatch' && inputs.mode != 'validate'
         shell: bash
@@ -133,8 +137,10 @@ jobs:
           PY
           if [[ "$MODE" == edit ]]; then
             if [[ -f project/finish_afk.py && -f project/plans/afk100.json ]]; then
-              sudo apt-get install -y python3-scipy python3-pil fonts-dejavu-core flite
-              /usr/bin/python3 project/finish_afk.py engine/out/afk100 project/plans/afk100.json project/short.mp4
+              sudo apt-get install -y fonts-dejavu-core espeak-ng libsndfile1
+              python -m pip install 'kokoro-onnx==0.6.1' soundfile scipy pillow
+              python project/voice_afk.py
+              python project/finish_afk.py engine/out/afk100 project/plans/afk100.json project/short.mp4 speech
             else
               python3 engine/tools/edit.py project/edit.json
             fi
@@ -151,3 +157,4 @@ jobs:
             engine/run/scene-engine/game.log
             project/short.mp4
             project/short_cuts.png
+
