@@ -75,7 +75,107 @@
     "fill ~22 ~2 ~-4 ~24 ~2 ~-2 red_carpet",
     "fill ~20 ~1 ~-5 ~20 ~6 ~-5 ochre_froglight",
     "fill ~26 ~1 ~-5 ~26 ~6 ~-5 ochre_froglight",
-    "fill ~23 ~1 ~1 ~23 ~1 ~1 chest[facing=south]"
+    "fill ~23 ~1 ~1 ~23 ~1 ~1 chest[facing=south]",
+    "fill ~-21 ~0 ~-18 ~-21 ~5 ~-18 spruce_log",
+    "fill ~-24 ~3 ~-21 ~-18 ~4 ~-15 spruce_leaves[persistent=true]",
+    "fill ~-23 ~5 ~-20 ~-19 ~6 ~-16 spruce_leaves[persistent=true]",
+    "fill ~-22 ~7 ~-19 ~-20 ~8 ~-17 spruce_leaves[persistent=true]",
+    "fill ~-16 ~0 ~-18 ~-16 ~7 ~-18 spruce_log",
+    "fill ~-19 ~5 ~-21 ~-13 ~6 ~-15 spruce_leaves[persistent=true]",
+    "fill ~-18 ~7 ~-20 ~-14 ~8 ~-16 spruce_leaves[persistent=true]",
+    "fill ~-17 ~9 ~-19 ~-15 ~10 ~-17 spruce_leaves[persistent=true]",
+    "fill ~-11 ~0 ~-18 ~-11 ~9 ~-18 spruce_log",
+    "fill ~-14 ~7 ~-21 ~-8 ~8 ~-15 spruce_leaves[persistent=true]",
+    "fill ~-13 ~9 ~-20 ~-9 ~10 ~-16 spruce_leaves[persistent=true]",
+    "fill ~-12 ~11 ~-19 ~-10 ~12 ~-17 spruce_leaves[persistent=true]",
+    "fill ~-6 ~0 ~-18 ~-6 ~6 ~-18 spruce_log",
+    "fill ~-9 ~4 ~-21 ~-3 ~5 ~-15 spruce_leaves[persistent=true]",
+    "fill ~-8 ~6 ~-20 ~-4 ~7 ~-16 spruce_leaves[persistent=true]",
+    "fill ~-7 ~8 ~-19 ~-5 ~9 ~-17 spruce_leaves[persistent=true]",
+    "fill ~-1 ~0 ~-18 ~-1 ~8 ~-18 spruce_log",
+    "fill ~-4 ~6 ~-21 ~2 ~7 ~-15 spruce_leaves[persistent=true]",
+    "fill ~-3 ~8 ~-20 ~1 ~9 ~-16 spruce_leaves[persistent=true]",
+    "fill ~-2 ~10 ~-19 ~0 ~11 ~-17 spruce_leaves[persistent=true]",
+    "fill ~4 ~0 ~-18 ~4 ~5 ~-18 spruce_log",
+    "fill ~1 ~3 ~-21 ~7 ~4 ~-15 spruce_leaves[persistent=true]",
+    "fill ~2 ~5 ~-20 ~6 ~6 ~-16 spruce_leaves[persistent=true]",
+    "fill ~3 ~7 ~-19 ~5 ~8 ~-17 spruce_leaves[persistent=true]",
+    "fill ~9 ~0 ~-18 ~9 ~7 ~-18 spruce_log",
+    "fill ~6 ~5 ~-21 ~12 ~6 ~-15 spruce_leaves[persistent=true]",
+    "fill ~7 ~7 ~-20 ~11 ~8 ~-16 spruce_leaves[persistent=true]",
+    "fill ~8 ~9 ~-19 ~10 ~10 ~-17 spruce_leaves[persistent=true]",
+    "fill ~14 ~0 ~-18 ~14 ~9 ~-18 spruce_log",
+    "fill ~11 ~7 ~-21 ~17 ~8 ~-15 spruce_leaves[persistent=true]",
+    "fill ~12 ~9 ~-20 ~16 ~10 ~-16 spruce_leaves[persistent=true]",
+    "fill ~13 ~11 ~-19 ~15 ~12 ~-17 spruce_leaves[persistent=true]",
+    "fill ~19 ~0 ~-18 ~19 ~6 ~-18 spruce_log",
+    "fill ~16 ~4 ~-21 ~22 ~5 ~-15 spruce_leaves[persistent=true]",
+    "fill ~17 ~6 ~-20 ~21 ~7 ~-16 spruce_leaves[persistent=true]",
+    "fill ~18 ~8 ~-19 ~20 ~9 ~-17 spruce_leaves[persistent=true]",
+    "fill ~-21 ~0 ~22 ~-21 ~5 ~22 spruce_log",
+    "fill ~-24 ~3 ~19 ~-18 ~4 ~25 spruce_leaves[persistent=true]",
+    "fill ~-23 ~5 ~20 ~-19 ~6 ~24 spruce_leaves[persistent=true]",
+    "fill ~-22 ~7 ~21 ~-20 ~8 ~23 spruce_leaves[persistent=true]",
+    "fill ~-16 ~0 ~22 ~-16 ~7 ~22 spruce_log",
+    "fill ~-19 ~5 ~19 ~-13 ~6 ~25 spruce_leaves[persistent=true]",
+    "fill ~-18 ~7 ~20 ~-14 ~8 ~24 spruce_leaves[persistent=true]",
+    "fill ~-17 ~9 ~21 ~-15 ~10 ~23 spruce_leaves[persistent=true]",
+    "fill ~-11 ~0 ~22 ~-11 ~9 ~22 spruce_log",
+    "fill ~-14 ~7 ~19 ~-8 ~8 ~25 spruce_leaves[persistent=true]",
+    "fill ~-13 ~9 ~20 ~-9 ~10 ~24 spruce_leaves[persistent=true]",
+    "fill ~-12 ~11 ~21 ~-10 ~12 ~23 spruce_leaves[persistent=true]",
+    "fill ~-6 ~0 ~22 ~-6 ~6 ~22 spruce_log",
+    "fill ~-9 ~4 ~19 ~-3 ~5 ~25 spruce_leaves[persistent=true]",
+    "fill ~-8 ~6 ~20 ~-4 ~7 ~24 spruce_leaves[persistent=true]",
+    "fill ~-7 ~8 ~21 ~-5 ~9 ~23 spruce_leaves[persistent=true]",
+    "fill ~-1 ~0 ~22 ~-1 ~8 ~22 spruce_log",
+    "fill ~-4 ~6 ~19 ~2 ~7 ~25 spruce_leaves[persistent=true]",
+    "fill ~-3 ~8 ~20 ~1 ~9 ~24 spruce_leaves[persistent=true]",
+    "fill ~-2 ~10 ~21 ~0 ~11 ~23 spruce_leaves[persistent=true]",
+    "fill ~4 ~0 ~22 ~4 ~5 ~22 spruce_log",
+    "fill ~1 ~3 ~19 ~7 ~4 ~25 spruce_leaves[persistent=true]",
+    "fill ~2 ~5 ~20 ~6 ~6 ~24 spruce_leaves[persistent=true]",
+    "fill ~3 ~7 ~21 ~5 ~8 ~23 spruce_leaves[persistent=true]",
+    "fill ~9 ~0 ~22 ~9 ~7 ~22 spruce_log",
+    "fill ~6 ~5 ~19 ~12 ~6 ~25 spruce_leaves[persistent=true]",
+    "fill ~7 ~7 ~20 ~11 ~8 ~24 spruce_leaves[persistent=true]",
+    "fill ~8 ~9 ~21 ~10 ~10 ~23 spruce_leaves[persistent=true]",
+    "fill ~14 ~0 ~22 ~14 ~9 ~22 spruce_log",
+    "fill ~11 ~7 ~19 ~17 ~8 ~25 spruce_leaves[persistent=true]",
+    "fill ~12 ~9 ~20 ~16 ~10 ~24 spruce_leaves[persistent=true]",
+    "fill ~13 ~11 ~21 ~15 ~12 ~23 spruce_leaves[persistent=true]",
+    "fill ~19 ~0 ~22 ~19 ~6 ~22 spruce_log",
+    "fill ~16 ~4 ~19 ~22 ~5 ~25 spruce_leaves[persistent=true]",
+    "fill ~17 ~6 ~20 ~21 ~7 ~24 spruce_leaves[persistent=true]",
+    "fill ~18 ~8 ~21 ~20 ~9 ~23 spruce_leaves[persistent=true]",
+    "fill ~-3 ~4 ~-5 ~3 ~4 ~-5 dark_oak_log[axis=x]",
+    "fill ~-3 ~0 ~-5 ~3 ~0 ~-5 cobblestone",
+    "fill ~0 ~0 ~-5 ~0 ~2 ~-5 air",
+    "fill ~-2 ~1 ~-6 ~-2 ~2 ~-6 shroomlight",
+    "fill ~2 ~1 ~-6 ~2 ~2 ~-6 shroomlight",
+    "fill ~7 ~4 ~-3 ~13 ~4 ~-3 dark_oak_log[axis=x]",
+    "fill ~7 ~0 ~-3 ~13 ~0 ~-3 cobblestone",
+    "fill ~10 ~0 ~-3 ~10 ~2 ~-3 air",
+    "fill ~8 ~1 ~-4 ~8 ~2 ~-4 shroomlight",
+    "fill ~12 ~1 ~-4 ~12 ~2 ~-4 shroomlight",
+    "fill ~-13 ~4 ~-4 ~-7 ~4 ~-4 dark_oak_log[axis=x]",
+    "fill ~-13 ~0 ~-4 ~-7 ~0 ~-4 cobblestone",
+    "fill ~-10 ~0 ~-4 ~-10 ~2 ~-4 air",
+    "fill ~-12 ~1 ~-5 ~-12 ~2 ~-5 shroomlight",
+    "fill ~-8 ~1 ~-5 ~-8 ~2 ~-5 shroomlight",
+    "fill ~8 ~4 ~13 ~14 ~4 ~13 dark_oak_log[axis=x]",
+    "fill ~8 ~0 ~13 ~14 ~0 ~13 cobblestone",
+    "fill ~11 ~0 ~13 ~11 ~2 ~13 air",
+    "fill ~9 ~1 ~12 ~9 ~2 ~12 shroomlight",
+    "fill ~13 ~1 ~12 ~13 ~2 ~12 shroomlight",
+    "fill ~-14 ~4 ~14 ~-8 ~4 ~14 dark_oak_log[axis=x]",
+    "fill ~-14 ~0 ~14 ~-8 ~0 ~14 cobblestone",
+    "fill ~-11 ~0 ~14 ~-11 ~2 ~14 air",
+    "fill ~-13 ~1 ~13 ~-13 ~2 ~13 shroomlight",
+    "fill ~-9 ~1 ~13 ~-9 ~2 ~13 shroomlight",
+    "fill ~20 ~1 ~-6 ~26 ~6 ~-6 red_concrete",
+    "fill ~21 ~1 ~-5 ~21 ~6 ~-5 gold_block",
+    "fill ~25 ~1 ~-5 ~25 ~6 ~-5 gold_block"
   ],
   "events": [
     {
@@ -391,12 +491,60 @@
       "cmd": "fill ~-2 ~6 ~11 ~2 ~8 ~11 andesite"
     },
     {
+      "t": 301,
+      "cmd": "fill ~-1 ~4 ~10 ~-1 ~5 ~11 deepslate_bricks"
+    },
+    {
+      "t": 301,
+      "cmd": "fill ~1 ~4 ~10 ~1 ~5 ~11 deepslate_bricks"
+    },
+    {
+      "t": 301,
+      "cmd": "fill ~0 ~4 ~11 ~0 ~5 ~11 air"
+    },
+    {
+      "t": 301,
+      "cmd": "fill ~-1 ~8 ~10 ~1 ~8 ~10 cut_copper"
+    },
+    {
       "t": 303,
       "cmd": "fill ~-1 ~9 ~10 ~1 ~11 ~12 smooth_stone"
     },
     {
+      "t": 303,
+      "cmd": "fill ~-2 ~6 ~10 ~-2 ~8 ~10 stone_bricks"
+    },
+    {
+      "t": 303,
+      "cmd": "fill ~2 ~6 ~10 ~2 ~8 ~10 stone_bricks"
+    },
+    {
       "t": 306,
       "cmd": "fill ~-1 ~10 ~10 ~1 ~10 ~10 blackstone"
+    },
+    {
+      "t": 309,
+      "cmd": "fill ~-2 ~1 ~10 ~2 ~2 ~10 polished_blackstone_bricks"
+    },
+    {
+      "t": 310,
+      "cmd": "fill ~-1 ~10 ~10 ~-1 ~10 ~10 sea_lantern"
+    },
+    {
+      "t": 310,
+      "cmd": "fill ~1 ~10 ~10 ~1 ~10 ~10 sea_lantern"
+    },
+    {
+      "t": 631,
+      "cmd": "fill ~21 ~1 ~0 ~25 ~5 ~0 dark_oak_planks"
+    },
+    {
+      "t": 632,
+      "cmd": "fill ~22 ~2 ~0 ~22 ~2 ~0 shroomlight"
+    },
+    {
+      "t": 632,
+      "cmd": "fill ~24 ~2 ~0 ~24 ~2 ~0 shroomlight"
     }
   ],
   "actions": [
@@ -417,58 +565,18 @@
         10,
         11
       ]
+    },
+    {
+      "t": 594,
+      "do": "look",
+      "at": [
+        0,
+        1,
+        8
+      ]
     }
   ],
   "props": [
-    {
-      "id": "afk",
-      "at": [
-        0,
-        2.1,
-        0
-      ],
-      "text": "AFK",
-      "color": "yellow",
-      "size": 1.4,
-      "out": {
-        "t": 68,
-        "anim": "pop"
-      },
-      "in": {
-        "t": 2,
-        "anim": "pop"
-      }
-    },
-    {
-      "id": "founder",
-      "at": [
-        0,
-        1.8,
-        9.3
-      ],
-      "text": "OUR FOUNDER",
-      "size": 1.45,
-      "color": "gold",
-      "in": {
-        "t": 333,
-        "anim": "pop"
-      }
-    },
-    {
-      "id": "year",
-      "at": [
-        0,
-        1.25,
-        9.3
-      ],
-      "text": "Last seen in 2026",
-      "size": 1.1,
-      "color": "white",
-      "in": {
-        "t": 363,
-        "anim": "pop"
-      }
-    },
     {
       "id": "relic",
       "at": [
@@ -477,28 +585,14 @@
         -3
       ],
       "item": "wooden_pickaxe",
-      "size": 2.1,
-      "idle": "bob spin",
+      "size": 1.8,
+      "idle": "bob",
       "bright": true,
       "in": {
         "t": 408,
         "anim": "pop"
-      }
-    },
-    {
-      "id": "date",
-      "at": [
-        0,
-        2.35,
-        4
-      ],
-      "text": "11 DEC 2126",
-      "color": "yellow",
-      "size": 1.2,
-      "in": {
-        "t": 597,
-        "anim": "pop"
-      }
+      },
+      "yaw": 15
     },
     {
       "id": "book",
@@ -510,236 +604,452 @@
       "item": "book",
       "idle": "bob",
       "glint": true,
-      "size": 1.2,
+      "size": 1,
       "bright": true,
       "in": {
         "t": 674,
         "anim": "pop"
-      }
-    },
-    {
-      "id": "message",
-      "at": [
-        23,
-        2.5,
-        2
-      ],
-      "text": "You're not the first",
-      "size": 0.41,
-      "color": "white",
-      "in": {
-        "t": 770,
-        "anim": "pop"
-      }
-    },
-    {
-      "id": "ending",
-      "at": [
-        23,
-        2.2,
-        2
-      ],
-      "text": "to wake up.",
-      "size": 0.55,
-      "color": "red",
-      "in": {
-        "t": 811,
-        "anim": "pop"
-      }
+      },
+      "yaw": -12
     }
   ],
   "cameras": [
     {
       "name": "a_afk",
-      "pos": [
-        1,
-        1.7,
-        4
-      ],
-      "look": [
-        0,
-        1.3,
-        0
-      ],
       "from": 5,
       "to": 65,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 5,
+          "pos": [
+            1.3,
+            1.6,
+            3.8
+          ],
+          "look": [
+            0,
+            1.16,
+            0
+          ],
+          "fov": 62
+        },
+        {
+          "t": 65,
+          "pos": [
+            0.25,
+            1.5,
+            2.7
+          ],
+          "look": [
+            0,
+            1.16,
+            0
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "b_village",
-      "pos": [
-        5,
-        10,
-        14
-      ],
-      "look": [
-        4,
-        4,
-        -5
-      ],
       "from": 65,
       "to": 175,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 65,
+          "pos": [
+            -2,
+            12,
+            17
+          ],
+          "look": [
+            0,
+            3,
+            -5
+          ],
+          "fov": 62
+        },
+        {
+          "t": 175,
+          "pos": [
+            5,
+            10,
+            15
+          ],
+          "look": [
+            4,
+            3,
+            -5
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "c_vines",
-      "pos": [
-        0,
-        3,
-        6
-      ],
-      "look": [
-        0,
-        3,
-        -5
-      ],
       "from": 175,
       "to": 217,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 175,
+          "pos": [
+            1,
+            3.5,
+            5
+          ],
+          "look": [
+            0,
+            2.9,
+            -4
+          ],
+          "fov": 62
+        },
+        {
+          "t": 217,
+          "pos": [
+            -1,
+            3,
+            4
+          ],
+          "look": [
+            0,
+            2.9,
+            -4
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "d_farm",
-      "pos": [
-        -7,
-        8,
-        13
-      ],
-      "look": [
-        -7,
-        2,
-        1
-      ],
       "from": 217,
       "to": 285,
-      "fov": 62
+      "fov": 69,
+      "keys": [
+        {
+          "t": 217,
+          "pos": [
+            -5.7,
+            10,
+            10
+          ],
+          "look": [
+            -7,
+            1,
+            1
+          ],
+          "fov": 69
+        },
+        {
+          "t": 285,
+          "pos": [
+            -8,
+            11,
+            9
+          ],
+          "look": [
+            -7,
+            3,
+            1
+          ],
+          "fov": 69
+        }
+      ]
     },
     {
       "name": "e_statue",
-      "pos": [
-        3,
-        4,
-        -3
-      ],
-      "look": [
-        0,
-        6,
-        11
-      ],
       "from": 285,
       "to": 333,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 285,
+          "pos": [
+            4,
+            4,
+            -5
+          ],
+          "look": [
+            0,
+            5.8,
+            11
+          ],
+          "fov": 62
+        },
+        {
+          "t": 333,
+          "pos": [
+            1,
+            4,
+            -5
+          ],
+          "look": [
+            0,
+            5.8,
+            11
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "f_founder",
-      "pos": [
-        0,
-        2,
-        2
-      ],
-      "look": [
-        0,
-        1.8,
-        10
-      ],
       "from": 333,
       "to": 413,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 333,
+          "pos": [
+            0,
+            2.3,
+            1
+          ],
+          "look": [
+            0,
+            1.92,
+            10
+          ],
+          "fov": 62
+        },
+        {
+          "t": 413,
+          "pos": [
+            0,
+            1.9,
+            3
+          ],
+          "look": [
+            0,
+            1.92,
+            10
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "g_museum",
-      "pos": [
-        21.9,
-        3.5,
-        0.7
-      ],
-      "look": [
-        23,
-        3,
-        -3
-      ],
       "from": 413,
       "to": 497,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 413,
+          "pos": [
+            22.2,
+            3.7,
+            1.9
+          ],
+          "look": [
+            23,
+            3.18,
+            -3
+          ],
+          "fov": 62
+        },
+        {
+          "t": 497,
+          "pos": [
+            23.5,
+            3.45,
+            0.7
+          ],
+          "look": [
+            23,
+            3.18,
+            -3
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "h_return",
-      "pos": [
-        1,
-        1.7,
-        7
-      ],
-      "look": [
-        0,
-        1.3,
-        2
-      ],
       "from": 497,
       "to": 556,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 497,
+          "pos": [
+            0.9,
+            1.45,
+            5.3
+          ],
+          "look": [
+            0,
+            1.05,
+            0
+          ],
+          "fov": 62
+        },
+        {
+          "t": 556,
+          "pos": [
+            0.5,
+            1.5,
+            7.6
+          ],
+          "look": [
+            0,
+            1.08,
+            4
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "i_reaction",
-      "pos": [
-        2,
-        2,
-        0
-      ],
-      "look": [
-        0,
-        5,
-        11
-      ],
       "from": 556,
       "to": 592,
-      "fov": 62
+      "fov": 70,
+      "keys": [
+        {
+          "t": 556,
+          "pos": [
+            1.35,
+            1.3,
+            -1
+          ],
+          "look": [
+            0,
+            4,
+            11
+          ],
+          "fov": 70
+        },
+        {
+          "t": 592,
+          "pos": [
+            1.1,
+            1.7,
+            -1
+          ],
+          "look": [
+            0,
+            7,
+            11
+          ],
+          "fov": 70
+        }
+      ]
     },
     {
       "name": "j_date",
-      "pos": [
-        0,
-        2,
-        8
-      ],
-      "look": [
-        0,
-        1.55,
-        4
-      ],
       "from": 592,
       "to": 637,
-      "fov": 62
+      "fov": 62,
+      "keys": [
+        {
+          "t": 592,
+          "pos": [
+            0.7,
+            1.7,
+            7.9
+          ],
+          "look": [
+            0,
+            1.2,
+            4
+          ],
+          "fov": 62
+        },
+        {
+          "t": 637,
+          "pos": [
+            0,
+            1.5,
+            6.9
+          ],
+          "look": [
+            0,
+            1.2,
+            4
+          ],
+          "fov": 62
+        }
+      ]
     },
     {
       "name": "k_chest",
-      "pos": [
-        23,
-        3.2,
-        3.4
-      ],
-      "look": [
-        23,
-        2,
-        1
-      ],
       "from": 637,
       "to": 765,
-      "fov": 62
+      "fov": 68,
+      "keys": [
+        {
+          "t": 637,
+          "pos": [
+            23.35,
+            2.74,
+            3.81
+          ],
+          "look": [
+            23,
+            1.74,
+            1
+          ],
+          "fov": 68
+        },
+        {
+          "t": 765,
+          "pos": [
+            22.95,
+            2.35,
+            3.68
+          ],
+          "look": [
+            23,
+            2.13,
+            1
+          ],
+          "fov": 68
+        }
+      ]
     },
     {
       "name": "l_message",
-      "pos": [
-        23,
-        2.65,
-        3.99
-      ],
-      "look": [
-        23,
-        2.4,
-        2
-      ],
       "from": 765,
       "to": 865,
-      "fov": 62
+      "fov": 68,
+      "keys": [
+        {
+          "t": 765,
+          "pos": [
+            22.95,
+            2.35,
+            3.68
+          ],
+          "look": [
+            23,
+            2.13,
+            1
+          ],
+          "fov": 68
+        },
+        {
+          "t": 865,
+          "pos": [
+            23.25,
+            2.6,
+            3.48
+          ],
+          "look": [
+            23,
+            2.41,
+            1
+          ],
+          "fov": 68
+        }
+      ]
     }
-  ]
+  ],
+  "export": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
 }
