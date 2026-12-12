@@ -19,4 +19,4 @@ for i in range(len(m)+1):out.paste(Image.frombytes('RGB',(174,310),raw[stride*i:
 out.save(scene+'-review.jpg',quality=94)
 sp.run(['ffmpeg','-loglevel','error','-y','-i',str(video),'-vf','scale=63:112,tile=10x6','-frames:v','1','-q:v','2',scene+'-first.jpg'],check=True)
 log=sp.run(['ffmpeg','-hide_banner','-i',str(video),'-vn','-af','ebur128=peak=true','-f','null','-'],stderr=sp.PIPE,text=True)
-print(log.stderr.split('Summary:')[-1][-340:])
+print(log.stderr.split('Summary:')[-1][-600:])
