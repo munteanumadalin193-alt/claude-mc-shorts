@@ -8,11 +8,30 @@ permissions:
   contents: read
   actions: read
 jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install 'kokoro-onnx==0.6.1' soundfile
+          python -P episodes/pair/voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration
+          path: speech/*.wav
+          if-no-files-found: error
+          retention-days: 3
   film:
     strategy:
       fail-fast: false
       matrix:
-        scene: [signal]
+        scene: [drop]
         half: [0, 1]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -88,7 +107,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: preview-${{ matrix.scene }}
-          run-id: 49003071581
+          run-id: 49002935411
           github-token: ${{ github.token }}
           path: cache
       - name: Film the Minecraft sets
