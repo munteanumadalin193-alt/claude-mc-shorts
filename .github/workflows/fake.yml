@@ -2,35 +2,16 @@ name: ChunkClue Facts That Sound Fake
 on:
   push:
     branches: [main]
-    paths: ['episodes/fake/stage.py']
+    paths: ['.github/workflows/fake.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  voice:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: |
-          python -m pip install 'kokoro-onnx==0.6.1' soundfile
-          python episodes/fake/voice.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fake-voice
-          path: speech/*.wav
-          if-no-files-found: error
-          retention-days: 3
   film:
     strategy:
       fail-fast: false
       matrix:
-        scene: [eggs, mine, igloo, arena]
+        scene: [arena]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
