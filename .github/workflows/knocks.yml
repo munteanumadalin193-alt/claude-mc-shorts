@@ -1,0 +1,106 @@
+name: The Third Knock
+on:
+  push:
+    branches: [main]
+    paths: ['episodes/knocks/stage.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install 'kokoro-onnx==0.6.1' soundfile
+          python episodes/knocks/voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knocks-voice
+          path: speech/*.wav
+          if-no-files-found: error
+          retention-days: 3
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify software graphics on a virtual display
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth mesa-utils libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 vulkan-tools
+          driver=$(find /usr/share/vulkan/icd.d -name 'lvp*.json' -print -quit)
+          test -n "$driver"
+          export VK_ICD_FILENAMES="$driver"
+          echo "VK_ICD_FILENAMES=$driver" >> "$GITHUB_ENV"
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' bash -eu -c '
+            glxinfo -B
+            vulkaninfo --summary
+            timeout 30s vkcube --c 3
+          '
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Cache Gradle wrapper and plugin dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2
+          key: loom-v1-${{ runner.os }}-${{ hashFiles('engine/gradle.properties', 'engine/gradle/wrapper/gradle-wrapper.properties', 'engine/settings.gradle') }}
+      - name: Resolve Fabric Loom with a Maven Central mirror
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x engine/gradlew
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("engine/settings.gradle")
+          src = p.read_text()
+          if src.count("mavenCentral()") != 1:
+              raise SystemExit("Review plugin repositories in engine/settings.gradle")
+          mirror = "maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }"
+          p.write_text(src.replace("mavenCentral()", mirror + "\n        mavenCentral()"))
+          PY
+          probe=$(mktemp -d)
+          cp engine/{settings.gradle,gradle.properties} "$probe/"
+          echo 'plugins { id "net.fabricmc.fabric-loom" version "${loom_version}" apply false }' > "$probe/build.gradle"
+          for delay in 0 20 60; do
+            sleep "$delay"
+            if engine/gradlew -p "$probe" --max-workers=2 --console=plain help 2>&1 | tee "$probe/build.log"; then
+              exit 0
+            fi
+            grep -Eq '429|Too Many Requests|timed out|status code 50[0234]' "$probe/build.log" || exit 1
+          done
+          exit 1
+      - name: Film the grave and tunnel in one replay
+        run: |
+          sudo apt-get install -y ffmpeg python3-venv python3-pil libopenal1
+          (cd episodes/knocks && /usr/bin/python3 stage.py)
+          python3 engine/tools/scene.py setup
+          python3 engine/tools/scene.py doctor
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run episodes/knocks/knocks.json --retakes 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knocks-cameras
+          compression-level: 0
+          retention-days: 3
+          path: |
+            engine/out/knocks/*.mp4
+            engine/out/knocks/smooth.json
+            engine/run/scene-engine/game.log
