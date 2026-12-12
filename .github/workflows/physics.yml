@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scene: [bed]
+        scene: [slime, bed]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -89,7 +89,7 @@ jobs:
           (cd episodes/physics && /usr/bin/python3 stage.py)
           python3 engine/tools/scene.py setup
           python3 engine/tools/scene.py doctor
-          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run episodes/physics/${{ matrix.scene }}.json --retakes 1
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run episodes/physics/${{ matrix.scene }}.json --retakes 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
