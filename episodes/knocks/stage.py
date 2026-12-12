@@ -49,7 +49,7 @@ for x in [-5,-3,3,5]:
  fill(x,6,-10,x,10,-10,'polished_deepslate');block(x,11,-10,'lantern')
 fill(-3,11,-10,3,11,-10,'stone_bricks')
 for z in range(5,15):
- for x in range(-1,2):block(x,5,z,rng.choice(['coarse_dirt','rooted_dirt','gravel']))
+ for x in range(-1,2):block(x,5,z,rng.choice(['coarse_dirt','rooted_dirt','packed_mud']))
 # Marker and flower bed. Leave the centre glass as a sightline to the surface.
 fill(-2,6,0,2,6,0,'stone_bricks')
 fill(-1,7,0,1,8,0,'polished_blackstone_bricks')
@@ -68,12 +68,13 @@ for z in [1,5,9,13]:
   fill(x,1,z,x,3,z,'stripped_spruce_log')
   block(x,3,z+1,'shroomlight' if x==1 else 'ochre_froglight')
  fill(-1,4,z,1,4,z,'dark_oak_log[axis=x]')
-for z in [4,8,12]:
+for z in [3,4,8,12]:
  block(0,0,z,'sea_lantern')
 for x in [-3,3]:
  for z in [1,5,10]:block(x,6,z,'lantern')
 cmd('item replace entity @p weapon.mainhand with dandelion')
 act(6,'walk',to=[0,6,4],speed=.51)
+cmd('tp @p ~ ~6 ~4 180 8',94)
 act(66,'look',at=[0,7.7,0],speed=5)
 act(149,'look',at=[0,6,2],speed=6)
 for t in [174,591]:
@@ -96,14 +97,14 @@ def shot(name,start,end,a,b,target,finish=None,f=62):
  p['cameras'].append(dict(name=name,**{'from':start,'to':end},keys=[dict(t=start,pos=a,look=target,fov=f),dict(t=end,pos=b,look=finish or target,fov=f)]))
 shot('a_marker',0,3.3,[3.7,8.3,8.4],[1.9,7.5,6.7],[0,7.35,1],f=69)
 shot('b_name',3.3,7.5,[0,7.92,3.55],[0,7.89,3.08],[0,7.87,0])
-shot('c_flower',7.5,10.5,[2.35,7.1,1.1],[1.7,6.94,1],[0,6.92,3.25],[0,6.63,2.75],72)
-shot('d_listen',10.5,13.4,[-1.35,7.45,1.65],[.1,7.48,1.88],[0,7.39,4])
+shot('c_flower',7.5,10.5,[3.65,7.44,1.92],[3.35,7.18,2.28],[0,6.93,3.1],[0,6.78,3.03],76)
+shot('d_listen',10.5,13.4,[-.88,7.4,1.42],[.15,7.44,1.68],[0,7.39,4])
 shot('e_below',13.4,16.8,[-.5,10.7,2],[-.75,9.2,2.4],[-.4,5.5,3.1],[-.75,5,3.4],73)
 shot('f_tunnel',16.8,21.3,[0,2.1,14.5],[0,2.25,6.1],[0,2.15,1])
-shot('g_glass',21.3,24,[0,1.55,4.33],[0,3.36,3.18],[0,5.25,3.25],[0,6.5,3.75],72)
-shot('h_face',24,27,[0,3.46,3.1],[0,4.04,3.05],[0,7.38,4],f=53)
-shot('i_repeat',27,30.7,[2.35,7.1,1.1],[1.7,6.94,1],[0,6.92,3.25],[0,6.63,2.75],72)
-shot('j_warning',30.7,33.5,[0,2.45,3.69],[0,3.94,3.05],[0,6.7,3.75],[0,7.35,4],69)
-shot('k_knocks',33.5,37,[-1.35,7.45,1.65],[.1,7.48,1.88],[0,7.39,4])
+shot('g_glass',21.3,24,[0,1.55,2.74],[0,3.36,2.85],[0,5.25,3.4],[0,6.5,3.88],72)
+shot('h_face',24,27,[0,3.5,2.54],[0,4.26,2.4],[0,7.39,4.15],f=42)
+shot('i_repeat',27,30.7,[3.65,7.44,1.92],[3.35,7.18,2.28],[0,6.93,3.1],[0,6.78,3.03],76)
+shot('j_warning',30.7,33.5,[0,2.45,2.6],[0,3.94,2.73],[0,6.7,3.85],[0,7.35,4.1],69)
+shot('k_knocks',33.5,37,[-.88,7.4,1.42],[.15,7.44,1.68],[0,7.39,4])
 p['events'].sort(key=lambda e:e['t'])
 json.dump(p,open('knocks.json','w'),indent=2)
