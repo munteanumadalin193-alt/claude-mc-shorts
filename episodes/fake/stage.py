@@ -83,18 +83,20 @@ hand('golden_pickaxe[enchantments={efficiency:5}]')
 for i,(x,y,z) in enumerate([(x,y,z) for z in (0,-1) for x in (-1,0,1) for y in (7,6)]):
  act(6+i*4,'mine',at=[x,y,z],id='nether'+str(i))
 shot('a_hyper',0,2.82,[3.6,7.6,1.28],[3.16,7.53,.2],[0,6.94,1],f=72)
-for t,name,tool in [(64,'b_gold','golden_pickaxe'),(129,'c_dark','netherite_pickaxe'),(194,'d_break','golden_pickaxe[damage=28]')]:
+for t,name,tool in [(64,'b_gold','golden_pickaxe'),(129,'c_dark','netherite_pickaxe'),(194,'d_break','golden_pickaxe[damage=30]')]:
  fill(-1,6,-1,1,7,0,'air',t-2)
  fill(0,6,-1,0,7,0,'stone',t)
  hand(tool,t)
  act(t+1,'look',at=[0,7,0],speed=11)
  for i,(y,z) in enumerate([(7,0),(6,0),(7,-1),(6,-1)]):
-  act(t+6+i*(12 if name=='c_dark' else 10),'mine',at=[0,y,z],id=name+str(i))
- a,b=([2.75,7.25,1.52],[2.45,7.3,1.7]) if name=='d_break' else ([3.99,7.61,1.16],[3.42,7.48,.54])
- shot(name,(t-4)/20,(t+58)/20,a,b,[0,6.95,.77],f=75)
+  if name=='d_break' and i>=2:break
+  if i==0:act(t+6,'mine',at=[0,y,z],id=name+'0')
+  else:p['actions'].append({'after':name+str(i-1)+'.mined','delay':1,'do':'mine','at':[0,y,z],'id':name+str(i)})
+ a,b=([3.8,7.25,.41],[3.37,7.3,.17]) if name=='d_break' else ([4.85,7.62,.96],[4.56,7.41,.8])
+ shot(name,(t-4)/20,(t+58)/20,a,b,[0,6.95,1.21 if name=="d_break" else .77],f=75)
 for t in range(60,255,20):cmd('kill @e[type=item]',t)
 save()
-scene('igloo',215,[0,16,2],[0,15,0])
+scene('igloo',254,[0,16,2],[0,15,0])
 meadow()
 fill(-12,6,-12,12,15,12,'snow_block')
 for j,w in enumerate([4,4,4,3,2]):
@@ -136,8 +138,10 @@ shot('a_rug',0,2.27,[2.46,18.45,1.2],[1.73,18.56,.62],[0,16.46,1],f=80)
 shot('b_hatch',2.27,3.66,[.35,18.4,.23],[.47,17.84,.71],[0,15.7,0],f=70)
 shot('c_down',3.66,7.39,[0,15,.1],[0,6,.1],[0,5,0],f=76)
 p['cameras'][-1]['pov']=True
-shot('d_treat',7.39,8.85,[-1.38,6.4,-1.33],[-.66,6.1,-1.7],[0,6,.18],f=67)
-shot('e_cell',8.85,10.51,[-.4,6.67,-.74],[.47,6.62,-1.47],[.12,6.24,-3.7],f=73)
+shot('d_treat',7.39,8.85,[1.22,6.98,-1.2],[.45,6.78,-1.34],[.23,5.87,.04],f=67)
+shot('e_cell',8.85,10.51,[-.9,6.64,.85],[-.69,6.75,-.49],[-.04,6.35,-3.4],f=73)
+cmd('tp @p ~2 ~5 ~2 180 0',214)
+shot('f_lab',10.7,12.18,[-.89,6.72,.93],[-.44,6.62,.1],[-.47,6.3,-2.57],f=76)
 save()
 scene('arena',208,[0,6,3],[0,6.3,-1])
 pen()
