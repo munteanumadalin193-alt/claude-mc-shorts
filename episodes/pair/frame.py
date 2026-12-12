@@ -16,5 +16,5 @@ if name=='drop':
    c['keys']=[dict(t=k+t,pos=[side*1.6,y+1.15,4.25],look=[0,y+.92,0],fov=78) for t,y in traj]
 else:
  pass
-plan['cameras']=cams[half::2]
+plan['cameras']=cams if half==-1 else cams[half::2]
 f.write_text(json.dumps(plan))
