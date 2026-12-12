@@ -1,8 +1,5 @@
 name: The Third Knock
 on:
-  push:
-    branches: [main]
-    paths: ['episodes/knocks/stage.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -104,3 +101,35 @@ jobs:
             engine/out/knocks/*.mp4
             engine/out/knocks/smooth.json
             engine/run/scene-engine/game.log
+  assemble:
+    needs: [film, voice]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: knocks-voice
+          path: speech
+      - uses: actions/download-artifact@v4
+        with:
+          name: knocks-cameras
+          path: recordings
+      - name: Mix and cut at 60 fps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-scipy python3-pil fonts-dejavu-core
+          mkdir camera
+          find recordings -type f -name '*.mp4' -exec mv -t camera {} +
+          /usr/bin/python3 episodes/knocks/stage.py
+          /usr/bin/python3 episodes/knocks/score.py
+          /usr/bin/python3 episodes/knocks/edit.py
+          ffmpeg -xerror -loglevel error -i The-Third-Knock.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: The-Third-Knock
+          path: The-Third-Knock.mp4
+          if-no-files-found: error
+          retention-days: 7
