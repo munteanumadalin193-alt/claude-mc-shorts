@@ -68,7 +68,7 @@ for x in [-4,4]:
  for i in range(4,18,2):block(x,i,-4,'white_concrete')
 for j in range(-16,17,4):
  for x in [-10,10]:
-  for a,b in [(x,j),(j,x)]:
+  for a,b in [(x,j),(j,18 if x>0 else x)]:
    fill(a,4,b,a,9,b,'cherry_log')
    fill(a-2,8,b-2,a+2,10,b+2,'cherry_leaves[persistent=true]')
 block(0,15,0,'gold_block')
@@ -86,6 +86,7 @@ shot('e_ouch',9.25,11.15,[1.5,5.25,3.4],[.1,5.23,2.5],[0,4.92,0],f=70)
 save()
 scene('bed',163,[0,5,3],[0,5,0],True)
 p['stage']=dict(type='natural',seed='chunkclue',dimension='nether',at=[0,86,0])
+p['slow']=[{'from':25,'to':110,'rate':5}]
 fill(-12,5,-12,12,18,12,'air')
 fill(-12,0,-12,12,4,12,'netherrack')
 for x in [-5,5]:
