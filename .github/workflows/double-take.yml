@@ -1,12 +1,8 @@
-name: Double Take - export
+name: Double Take - Fall Test and Server Mystery
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/double-take.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
   voice:
     runs-on: ubuntu-24.04
@@ -31,8 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scene: [drop]
-        half: [0, 1]
+        scene: [drop, signal]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -104,34 +99,59 @@ jobs:
             grep -Eq '429|Too Many Requests|timed out|status code 50[0234]' "$probe/build.log" || exit 1
           done
           exit 1
-      - uses: actions/download-artifact@v4
-        with:
-          name: preview-${{ matrix.scene }}
-          run-id: 49002935411
-          github-token: ${{ github.token }}
-          path: cache
       - name: Film the Minecraft sets
         run: |
           sudo apt-get install -y ffmpeg python3-venv python3-pil libopenal1
           (cd episodes/pair && /usr/bin/python3 ${{ matrix.scene }}.py)
+          /usr/bin/python3 episodes/pair/frame.py ${{ matrix.scene }} -1
           python3 engine/tools/scene.py setup
           python3 engine/tools/scene.py doctor
-          mkdir -p engine/out/${{ matrix.scene }}
-          cp cache/out/${{ matrix.scene }}/{replay.zip,log.json} engine/out/${{ matrix.scene }}/
-          /usr/bin/python3 episodes/pair/frame.py ${{ matrix.scene }} ${{ matrix.half }}
-          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run episodes/pair/${{ matrix.scene }}.json --retakes 3 --export # ${{ matrix.scene }}
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run episodes/pair/${{ matrix.scene }}.json --retakes 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: export-${{ matrix.scene }}-${{ matrix.half }}
+          name: render-${{ matrix.scene }}
           compression-level: 0
           retention-days: 3
           path: |
             engine/out/${{ matrix.scene }}/*.mp4
             engine/out/${{ matrix.scene }}/smooth.json
             engine/out/${{ matrix.scene }}/log.json
-            engine/out/${{ matrix.scene }}/cameras_used.json
             engine/run/scene-engine/game.log
-
-
-
+  assemble:
+    runs-on: ubuntu-24.04
+    needs: [film, voice]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: takes
+      - name: Mix, caption and verify both Shorts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-scipy python3-pil fonts-dejavu-core
+          mv takes/narration narration
+          cp episodes/pair/{times,compose,mix,cut,verify,audit2}.py .
+          for scene in drop signal; do
+            mkdir "export-$scene-0"
+            find "takes/render-$scene" -name '*.mp4' -exec mv -t "export-$scene-0" {} +
+            if [ "$scene" = drop ]; then
+              /usr/bin/python3 verify.py takes/render-drop/out/drop/log.json
+            fi
+            /usr/bin/python3 mix.py "$scene"
+            /usr/bin/python3 cut.py "$scene"
+            /usr/bin/python3 audit2.py "$scene"
+          done
+          /usr/bin/python3 engine/tools/check_smooth.py ChunkClue-*.mp4 My-Friend-*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: double-take
+          path: |
+            ChunkClue-*.mp4
+            My-Friend-*.mp4
+          if-no-files-found: error
+          retention-days: 7
