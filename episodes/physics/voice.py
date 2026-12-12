@@ -20,7 +20,7 @@ lines=list(enumerate([
  "Boom. Beds explode in the End, too.",
  "So keep your bed in the Overworld.",
  "And that's why",
- "Ouch. You still take fall damage."
+ "Same drop. Still full hearts."
 ]))
 def main():
     repo = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
