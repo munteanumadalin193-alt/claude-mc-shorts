@@ -1,19 +1,33 @@
-name: After Dark • statue master
+name: After Dark - Alarm and Statue
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/after-dark.yml']
 permissions:
-  actions: read
   contents: read
 jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install 'kokoro-onnx==0.6.1' soundfile
+          python -P episodes/afterdark/voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration
+          path: speech/*.wav
+          if-no-files-found: error
+          retention-days: 3
   film:
     strategy:
       fail-fast: false
       matrix:
-        scene: [statue]
-        half: [0, 1]
+        scene: [alarm, statue]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -85,26 +99,18 @@ jobs:
             grep -Eq '429|Too Many Requests|timed out|status code 50[0234]' "$probe/build.log" || exit 1
           done
           exit 1
-      - uses: actions/download-artifact@v4
-        with:
-          name: preview-${{ matrix.scene }}
-          run-id: 49093784882
-          github-token: ${{ github.token }}
-          path: cache
       - name: Film the Minecraft sets
         run: |
           sudo apt-get install -y ffmpeg python3-venv python3-pil libopenal1
           (cd episodes/afterdark && /usr/bin/python3 ${{ matrix.scene }}.py)
-          /usr/bin/python3 episodes/afterdark/frame.py ${{ matrix.scene }} ${{ matrix.half }}
-          mkdir -p engine/out/${{ matrix.scene }}
-          cp cache/out/${{ matrix.scene }}/{replay.zip,log.json} engine/out/${{ matrix.scene }}/
+          /usr/bin/python3 episodes/afterdark/frame.py ${{ matrix.scene }} -1
           python3 engine/tools/scene.py setup
           python3 engine/tools/scene.py doctor
-          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run episodes/afterdark/${{ matrix.scene }}.json --retakes 3 --export
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' python3 engine/tools/scene.py run episodes/afterdark/${{ matrix.scene }}.json --retakes 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: export-${{ matrix.scene }}-${{ matrix.half }}
+          name: render-${{ matrix.scene }}
           compression-level: 0
           retention-days: 3
           path: |
@@ -112,3 +118,40 @@ jobs:
             engine/out/${{ matrix.scene }}/smooth.json
             engine/out/${{ matrix.scene }}/log.json
             engine/run/scene-engine/game.log
+  assemble:
+    runs-on: ubuntu-24.04
+    needs: [film, voice]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: takes
+      - name: Mix, caption and verify both Shorts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-scipy python3-pil fonts-dejavu-core
+          mv takes/narration narration
+          cp episodes/afterdark/{times,compose,mix,cut,tests,audit2}.py .
+          for scene in alarm statue; do
+            mkdir "export-$scene-0"
+            find "takes/render-$scene" -name '*.mp4' -exec mv -t "export-$scene-0" {} +
+            if [ "$scene" = alarm ]; then
+              /usr/bin/python3 tests.py takes/render-alarm/out/alarm/log.json
+            fi
+            /usr/bin/python3 mix.py "$scene"
+            /usr/bin/python3 cut.py "$scene"
+            /usr/bin/python3 audit2.py "$scene"
+          done
+          /usr/bin/python3 engine/tools/check_smooth.py ChunkClue-*.mp4 My-Statue-*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: after-dark
+          path: |
+            ChunkClue-*.mp4
+            My-Statue-*.mp4
+          if-no-files-found: error
+          retention-days: 7
